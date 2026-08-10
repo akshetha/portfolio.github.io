@@ -218,4 +218,97 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
+  /**
+   * Skills marquee: allow manual drag/touch scrolling, then resume
+   * automatic scroll once the user stops interacting.
+   */
+  const marqueeTrack = document.querySelector('.logos .marquee .track');
+  if (marqueeTrack) {
+    const MARQUEE_DURATION = 40; // seconds, must match the CSS animation duration
+    const MARQUEE_RESUME_DELAY = 350; // ms of inactivity before auto-scroll resumes
+
+    let isDragging = false;
+    let pointerId = null;
+    let startPointerX = 0;
+    let startOffset = 0;
+    let offset = 0;
+    let resumeTimer = null;
+
+    function getTranslateX(el) {
+      const transform = window.getComputedStyle(el).transform;
+      if (transform === 'none') return 0;
+      const match = transform.match(/matrix.*\((.+)\)/);
+      if (!match) return 0;
+      const values = match[1].split(', ');
+      return parseFloat(values[4]) || 0;
+    }
+
+    function pauseMarqueeAutoScroll() {
+      const currentX = getTranslateX(marqueeTrack);
+      offset = -currentX;
+      marqueeTrack.style.animation = 'none';
+      marqueeTrack.style.transform = `translateX(${currentX}px)`;
+    }
+
+    function resumeMarqueeAutoScroll() {
+      const half = marqueeTrack.scrollWidth / 2;
+      if (half <= 0) return;
+      const frac = ((offset % half) + half) % half / half;
+      marqueeTrack.style.transform = '';
+      marqueeTrack.style.animation = `marquee ${MARQUEE_DURATION}s linear infinite`;
+      marqueeTrack.style.animationDelay = `-${frac * MARQUEE_DURATION}s`;
+    }
+
+    marqueeTrack.addEventListener('pointerdown', (e) => {
+      clearTimeout(resumeTimer);
+      isDragging = true;
+      pointerId = e.pointerId;
+      marqueeTrack.classList.add('dragging');
+      marqueeTrack.setPointerCapture(pointerId);
+      pauseMarqueeAutoScroll();
+      startPointerX = e.clientX;
+      startOffset = offset;
+    });
+
+    marqueeTrack.addEventListener('pointermove', (e) => {
+      if (!isDragging || e.pointerId !== pointerId) return;
+      const dx = e.clientX - startPointerX;
+      const half = marqueeTrack.scrollWidth / 2;
+      if (half <= 0) return;
+      let newOffset = startOffset - dx;
+      newOffset = ((newOffset % half) + half) % half;
+      offset = newOffset;
+      marqueeTrack.style.transform = `translateX(-${offset}px)`;
+    });
+
+    function endMarqueeDrag(e) {
+      if (!isDragging || (e && e.pointerId !== pointerId)) return;
+      isDragging = false;
+      marqueeTrack.classList.remove('dragging');
+      try { marqueeTrack.releasePointerCapture(pointerId); } catch (err) {}
+      pointerId = null;
+      resumeTimer = setTimeout(resumeMarqueeAutoScroll, MARQUEE_RESUME_DELAY);
+    }
+
+    marqueeTrack.addEventListener('pointerup', endMarqueeDrag);
+    marqueeTrack.addEventListener('pointercancel', endMarqueeDrag);
+    marqueeTrack.addEventListener('pointerleave', endMarqueeDrag);
+  }
+
+  /**
+   * Play Game CTA (now lives in the sidebar/header): only visible once
+   * the user has scrolled to the very bottom of the page (past the end
+   * of the Portfolio section), and hides again if they scroll back up.
+   */
+  const gameCta = document.getElementById('game-cta');
+  if (gameCta) {
+    function toggleGameCta() {
+      const scrolledToBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 10);
+      gameCta.classList.toggle('active', scrolledToBottom);
+    }
+    window.addEventListener('load', toggleGameCta);
+    document.addEventListener('scroll', toggleGameCta);
+    window.addEventListener('resize', toggleGameCta);
+  }
+
 })();

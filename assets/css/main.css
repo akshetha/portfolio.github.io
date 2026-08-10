@@ -354,6 +354,62 @@ h6 {
 }
 
 /*--------------------------------------------------------------
+# Sidebar "Play A Game" CTA
+# Lives inside the header/sidebar. It stays in the document flow
+# (so it doesn't overlap the nav) but is invisible until the JS
+# adds the "active" class once the user scrolls to the very
+# bottom of the page. Scrolling back up removes "active" again.
+--------------------------------------------------------------*/
+.header .sidebar-cta-wrap {
+  margin-top: auto;
+  padding: 10px 0 20px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.game-cta {
+  position: relative;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* Blends into the dark sidebar background rather than standing out
+     like a call-to-action banner; a subtle border + icon keep it
+     discoverable without shouting. */
+  background-color: var(--background-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 75%);
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+  padding: 7px 16px;
+  border-radius: 50px;
+  font-family: var(--heading-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  transition: opacity 0.4s, transform 0.4s, background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.game-cta i {
+  font-size: 14px;
+  line-height: 0;
+}
+
+.game-cta:hover {
+  background-color: color-mix(in srgb, var(--default-color), transparent 92%);
+  border-color: var(--accent-color);
+  color: var(--contrast-color);
+}
+
+.game-cta.active {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/*--------------------------------------------------------------
 # Global Footer
 --------------------------------------------------------------*/
 .footer {
@@ -640,6 +696,62 @@ section,
   line-height: 0;
 }
 
+/* Awards & Certifications grid (name | date | name | date) */
+.about .awards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  column-gap: 40px;
+  row-gap: 18px;
+  align-items: baseline;
+}
+
+.about .award-entry {
+  display: contents;
+}
+
+.about .award-name {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-weight: 400;
+}
+
+.about .award-name i {
+  font-size: 16px;
+  color: var(--accent-color);
+  line-height: 0;
+  position: relative;
+  top: 3px;
+  flex-shrink: 0;
+}
+
+.about .award-name strong {
+  font-weight: 600;
+}
+
+.about .award-date {
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--default-color), transparent 25%);
+  text-align: right;
+}
+
+.about .award-entry:nth-child(even) .award-name {
+  margin-left: 40px;
+}
+
+@media (max-width: 768px) {
+  .about .award-entry:nth-child(even) .award-name {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .about .awards-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 14px;
+  }
+}
+
 /*--------------------------------------------------------------
 # Stats Section
 --------------------------------------------------------------*/
@@ -713,6 +825,10 @@ section,
 /*--------------------------------------------------------------
 # Resume Section
 --------------------------------------------------------------*/
+.resume.section {
+  padding-top: 20px;
+}
+
 .resume .resume-title {
   color: var(--heading-color);
   font-size: 26px;
@@ -767,6 +883,63 @@ section,
   top: 0;
   background: var(--background-color);
   border: 2px solid var(--accent-color);
+}
+
+/* Resume School Groups (compressible) */
+.resume .resume-school {
+  margin-bottom: 30px;
+}
+
+.resume .resume-school-title {
+  color: var(--heading-color);
+  font-size: 22px;
+  font-weight: 700;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  background: color-mix(in srgb, var(--accent-color), transparent 92%);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 4px;
+}
+
+.resume .resume-school-title span {
+  font-weight: 400;
+  font-size: 16px;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  margin-left: 8px;
+}
+
+.resume details.resume-school-collapsible {
+  margin-bottom: 30px;
+}
+
+.resume details.resume-school-collapsible > summary.resume-school-title {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  user-select: none;
+}
+
+.resume details.resume-school-collapsible > summary.resume-school-title::-webkit-details-marker {
+  display: none;
+}
+
+.resume details.resume-school-collapsible > summary.resume-school-title::after {
+  content: "\2b";
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin-left: auto;
+  padding-left: 10px;
+}
+
+.resume details.resume-school-collapsible[open] > summary.resume-school-title::after {
+  content: "\2212";
+}
+
+.resume details.resume-school-collapsible .row {
+  padding-top: 10px;
 }
 
 /*--------------------------------------------------------------
@@ -1158,23 +1331,6 @@ section,
   background-color: var(--accent-color);
 }
 
-
-/* .portfolio-details .portfolio-details-slider .swiper-wrapper .wiper-slide {
-  .left-column {
-    flex:1;
-    p {
-      margin-bottom:20px;
-    }
-  }
-  .right-column {
-    flex:1;
-    p {
-      margin-bottom:20px;
-    }
-  }
-} */
-
-
 .portfolio-details .portfolio-info {
   width:100%;
   padding: 30px;
@@ -1291,34 +1447,61 @@ section,
 
 
 .logos {
-	background-color: var(--base-100);
-	border-radius:30px;
-	padding:30px 0px;
-	@media (max-width:1440px){
-		border-radius:0px;
-	}
-	.marquee {
-		width:100vw;
-		max-width:100%;
-		height:128px;
-		overflow:hidden;
-		position:relative;
-		.track {
-			position:absolute;
-			white-space:nowrap;
-			will-change:transform;
-			animation: marquee 40s linear infinite;
-			display:flex;
-			gap:10px;
-		}
-	}
+  background-color: var(--base-100);
+  border-radius:30px;
+  padding:30px 0px 10px;
+  @media (max-width:1440px){
+    border-radius:0px;
+  }
+  .marquee {
+    width:100vw;
+    max-width:100%;
+    height:170px;
+    overflow:hidden;
+    position:relative;
+    .track {
+      position:absolute;
+      top:0;
+      left:0;
+      height:100%;
+      white-space:nowrap;
+      will-change:transform;
+      animation: marquee 40s linear infinite;
+      display:flex;
+      align-items:center;
+      gap:35px;
+      cursor:grab;
+      touch-action: pan-y;
+      user-select:none;
+    }
+    .track.dragging {
+      cursor:grabbing;
+    }
+    .track img {
+      height:130px;
+      width:auto;
+      max-width:none;
+      object-fit:contain;
+      flex-shrink:0;
+      pointer-events:none;
+    }
+    @media (max-width:768px){
+      height:120px;
+      .track {
+        gap:20px;
+      }
+      .track img {
+        height:90px;
+      }
+    }
+  }
 }
 
 @keyframes marquee {
-	0% {
-		transform: translateX(0);
-	}
-	100% {
-		transform: translateX(-50%);
-	}
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }

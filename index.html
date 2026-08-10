@@ -14,7 +14,7 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -57,6 +57,16 @@
       </ul>
     </nav>
 
+    <!-- Play Game CTA (moved into sidebar; appears once the user has
+         scrolled to the very bottom of the page, past the end of the
+         Portfolio section, and hides again if they scroll back up) -->
+    <div class="sidebar-cta-wrap">
+      <a href="assets/game/game.html" id="game-cta" class="game-cta d-flex align-items-center justify-content-center">
+        <i class="bi bi-controller"></i>
+        <span>Wreck It?</span>
+      </a>
+    </div>
+
   </header>
 
   <main class="main">
@@ -79,7 +89,7 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>About</h2>
-        <p>I am a passionate UCSD Freshman with a profound dedication to excellence and a relentless drive toward achieving my goals. 
+        <p>I am a passionate UCSD Sophomore with a profound dedication to excellence and a relentless drive toward achieving my goals. 
           My commitment to high standards and self-motivation fuels my pursuit of success, whether in academics, extracurricular activities, or community service. 
           I approach each challenge with a steady focus and a strong sense of purpose, always striving to exceed expectations and contribute meaningfully to those around me. 
           My core values of integrity, perseverance, and leadership guide me in all my endeavors, ensuring that I make a positive and lasting impact on my school and community.
@@ -96,29 +106,66 @@
             <h2>Awards &amp; Certifications</h2>
             <p class="fst-italic py-3">
             </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>French A1 Diploma with distinction:</strong> <span>2021</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>French B1 Diploma with distinction:</strong> <span>2022</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>President's Award for Educational Excellence:</strong> <span>2021</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Citizenship Award:</strong> <span>2021</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>California Scholarship Federation:</strong> <span>2020 to 2025</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>National Honor Society:</strong> <span>2019 to 2025</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>West Ranch Colorguard Championship Awards:</strong> <span>2022 to 2025</span></li>
-                </ul>
+            <div class="awards-grid">
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>AI Cloud Security Device (Patent):</strong></span>
+                <span class="award-date">2024</span>
               </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>AI Cloud Security Device (Patent):</strong> <span>2024</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>UMich -  Programming for Everybody, Python Data Structures, Using Python to Access Web Data:</strong> <span>2024</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Girls Who Code Certification:</strong> <span>2024</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Planner Design Contest:</strong> <span>2021</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>WGASC Scholarship Winner</strong> <span>2025</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>NHS Scholarship Winner</strong> <span>2025</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>CSF Scholarship Winner </strong> <span>2025</span></li>
-
-                </ul>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>Women In Computing Programming Competition Winner:</strong></span>
+                <span class="award-date">2026</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>WGASC Scholarship Winner:</strong></span>
+                <span class="award-date">2025</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>NHS Scholarship Winner:</strong></span>
+                <span class="award-date">2025</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>CSF Scholarship Winner:</strong></span>
+                <span class="award-date">2025</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>California Scholarship Federation:</strong></span>
+                <span class="award-date">2020 to 2025</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>National Honor Society:</strong></span>
+                <span class="award-date">2019 to 2025</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>West Ranch Colorguard Championship Awards:</strong></span>
+                <span class="award-date">2022 to 2025</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>UMich - Programming for Everybody, Python Data Structures, Using Python to Access Web Data:</strong></span>
+                <span class="award-date">2024</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>Girls Who Code Certification:</strong></span>
+                <span class="award-date">2024</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>French B1 Diploma with distinction:</strong></span>
+                <span class="award-date">2022</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>French A1 Diploma with distinction:</strong></span>
+                <span class="award-date">2021</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>President's Award for Educational Excellence:</strong></span>
+                <span class="award-date">2021</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>Citizenship Award:</strong></span>
+                <span class="award-date">2021</span>
+              </div>
+              <div class="award-entry">
+                <span class="award-name"><i class="bi bi-chevron-right"></i> <strong>Planner Design Contest:</strong></span>
+                <span class="award-date">2021</span>
               </div>
             </div>
             <p class="py-3">
@@ -135,29 +182,41 @@
         <h2>Skills</h2>
         <p></p>
       </div>
-			
+      
       <div class="marquee">
-				<div class="track">
-					<img src="./assets/img/html.png" alt="HTML" width="128" />
-					<img src="./assets/img/css.png" alt="CSS" width="128" />
-					<img src="./assets/img/javascript.png" alt="JS" width="128" />
-					<img src="./assets/img/java.png" width="128" alt="Java" />
-					<img src="./assets/img/scratch.png" width="128" alt="Scratch" />
-					<img src="./assets/img/vscode.png" width="128" alt="VS Code" />
-					<img src="./assets/img/python.png" width="128" alt="Python" />
+        <div class="track">
+          <img src="./assets/img/html.png" alt="HTML" width="128" />
+          <img src="./assets/img/css.png" alt="CSS" width="128" />
+          <img src="./assets/img/javascript.png" alt="JS" width="128" />
+          <img src="./assets/img/java.png" width="128" alt="Java" />
+          <img src="./assets/img/scratch.png" width="128" alt="Scratch" />
+          <img src="./assets/img/vscode.png" width="128" alt="VS Code" />
+          <img src="./assets/img/python.png" width="128" alt="Python" />
           <img src="./assets/img/openai.png" width="128" alt="Openai" />
-					<img src="./assets/img/html.png" alt="HTML" width="128" />
-					<img src="./assets/img/css.png" alt="CSS" width="128" />
-					<img src="./assets/img/javascript.png" alt="JS" width="128" />
-					<img src="./assets/img/java.png" width="128" alt="Java" />
-					<img src="./assets/img/scratch.png" width="128" alt="Scratch" />
-					<img src="./assets/img/vscode.png" width="128" alt="VS Code" />
-					<img src="./assets/img/python.png" width="128" alt="Python" />
+          <img src="./assets/img/c_sharp.png" width="128" alt="C#" />
+          <img src="./assets/img/c.png" width="128" alt="C" />
+          <img src="./assets/img/git.png" width="128" alt="Git" />
+          <img src="./assets/img/unity.png" width="128" alt="Unity" />
+          <img src="./assets/img/blender.png" width="128" alt="Blender" />
+          <img src="./assets/img/vrchat.png" width="128" alt="VRChat" />
+          <img src="./assets/img/html.png" alt="HTML" width="128" />
+          <img src="./assets/img/css.png" alt="CSS" width="128" />
+          <img src="./assets/img/javascript.png" alt="JS" width="128" />
+          <img src="./assets/img/java.png" width="128" alt="Java" />
+          <img src="./assets/img/scratch.png" width="128" alt="Scratch" />
+          <img src="./assets/img/vscode.png" width="128" alt="VS Code" />
+          <img src="./assets/img/python.png" width="128" alt="Python" />
           <img src="./assets/img/openai.png" width="128" alt="Openai" />
-				</div>
-			</div>
+          <img src="./assets/img/c_sharp.png" width="128" alt="C#" />
+          <img src="./assets/img/c.png" width="128" alt="C" />
+          <img src="./assets/img/git.png" width="128" alt="Git" />
+          <img src="./assets/img/unity.png" width="128" alt="Unity" />
+          <img src="./assets/img/blender.png" width="128" alt="Blender" />
+          <img src="./assets/img/vrchat.png" width="128" alt="VRChat" />
+        </div>
+      </div>
 
-		</section>
+    </section>
     
     <!-- /Skills Section -->
 
@@ -167,11 +226,27 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Resume</h2>
-        <h4>Akshetha - West Ranch High School, Valencia - GPA : 4.67</h4>
-              <p><em>Summa cum laude</em></p>
       </div><!-- End Section Title -->
 
       <div class="container">
+
+        <!-- University of California, San Diego -->
+        <div class="resume-school" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="resume-school-title">University of California, San Diego <span>— Present</span></h3>
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="resume-item">
+                <h4>Bachelor of Science in Computer Science, Minor in Cognitive Science</h4>
+                <h5>Expected Jun 2028</h5>
+                <p><em>Coursework: Data Structures, Mathematics for Algorithms, Systems Programming, Software Tools, Java Programming, Python Programming, Discrete Math, Calculus I–III</em></p>
+              </div><!-- Edn Resume Item -->
+            </div>
+          </div>
+        </div><!-- End UCSD -->
+
+        <!-- West Ranch High School - Compressible -->
+        <details class="resume-school resume-school-collapsible" data-aos="fade-up" data-aos-delay="150">
+          <summary class="resume-school-title">Akshetha - West Ranch High School, Valencia - GPA : 4.67 <span><em>Summa cum laude</em></span></summary>
 
         <div class="row">
 
@@ -283,6 +358,8 @@
 
         </div>
 
+        </details><!-- End West Ranch High School -->
+
       </div>
 
     </section><!-- /Resume Section -->
@@ -308,9 +385,12 @@
             <li data-filter=".filter-career">Career Work</li>
             <li data-filter=".filter-volunteer">Volunteering</li>
             <li data-filter=".filter-handson">HandsOn Experience</li>
+            <li data-filter=".filter-jobs">Paid Work</li>
           </ul><!-- End Portfolio Filters -->
 
           <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+
+            <!-- NEW: College experience & jobs from resume -->
 
             <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-handson">
               <div class="portfolio-content h-100">
@@ -323,7 +403,115 @@
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
-            
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-handson">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/ipo.jpeg" class="img-fluid" alt="gdg">
+                <div class="portfolio-info">
+                  <h4>Artificial Intelligence-Based Cloud Security Device – Patent</h4>
+                  <p>Collaborative Inventor - 2024</p>
+                  <a href="assets/img/portfolio/ipo.jpeg" title="Artificial Intelligence-Based Cloud Security Device – Patent" data-gallery="portfolio-gallery-experience" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html#4" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-jobs">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/student-assistant.png" class="img-fluid" alt="student assistant">
+                <div class="portfolio-info">
+                  <h4>UCSD Transforms</h4>
+                  <p>Student Assistant</p>
+                  <a href="assets/img/portfolio/student-assistant.png" title="UCSD Transforms" data-gallery="portfolio-gallery-experience" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html#28" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-career filter-club">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/vgdc.png" class="img-fluid" alt="vgdc">
+                <div class="portfolio-info">
+                  <h4>UCSD Video Game Development Club (VGDC)</h4>
+                  <p>Game Developer / Outreach Officer</p>
+                  <a href="assets/img/portfolio/vgdc.png" title="UCSD Video Game Development Club (VGDC)" data-gallery="portfolio-gallery-experience" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html#24" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-career filter-club">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/tritonxr.png" class="img-fluid" alt="triton xr">
+                <div class="portfolio-info">
+                  <h4>Triton XR</h4>
+                  <p>Vice President/Hackathon Director</p>
+                  <a href="assets/img/portfolio/tritonxr.png" title="Triton XR" data-gallery="portfolio-gallery-experience" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html#25" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-handson">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/muirchella.png" class="img-fluid" alt="muirchella">
+                <div class="portfolio-info">
+                  <h4>Muirchella &amp; Muirstock Concert Committee</h4>
+                  <p>Lead Production Coordinator</p>
+                  <a href="assets/img/portfolio/muirchella.png" title="Muirchella & Muirstock Concert Committee" data-gallery="portfolio-gallery-experience" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html#26" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-career">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/maveric.png" class="img-fluid" alt="maveric studio">
+                <div class="portfolio-info">
+                  <h4>MAVERiC Studio: The Garage Startup</h4>
+                  <p>VVho - Lead Developer</p>
+                  <a href="assets/img/portfolio/maveric.png" title="MAVERiC Studio: The Garage Startup" data-gallery="portfolio-gallery-experience" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html#29" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-career">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/ersp.png" class="img-fluid" alt="ersp">
+                <div class="portfolio-info">
+                  <h4>Early Research Scholars Program UCSD (ERSP)</h4>
+                  <p>Researcher</p>
+                  <a href="assets/img/portfolio/ersp.png" title="Early Research Scholars Program UCSD (ERSP)" data-gallery="portfolio-gallery-experience" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html#30" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-career">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/course1.png" class="img-fluid" alt="machine learning specialization">
+                <div class="portfolio-info">
+                  <h4>Machine Learning Specialization - Coursera</h4>
+                  <p>Details coming soon</p>
+                  <a href="assets/img/portfolio/course1.png" title="Machine Learning Specialization - Coursera" data-gallery="portfolio-gallery-experience" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html#31" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-jobs">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/mcdonalds.png" class="img-fluid" alt="mcdonalds">
+                <div class="portfolio-info">
+                  <h4>McDonald's</h4>
+                  <p>Crew Member</p>
+                  <a href="assets/img/portfolio/mcdonalds.png" title="McDonald's" data-gallery="portfolio-gallery-experience" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html#27" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
             <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-handson">
               <div class="portfolio-content h-100">
                 <img src="assets/img/portfolio/chatbot.png" class="img-fluid" alt="gdg">
@@ -356,18 +544,6 @@
                   <p>Equipment Manager and Performer</p>
                   <a href="assets/img/portfolio/actionshot.JPEG" title="West Ranch Colorguard" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
                   <a href="portfolio-details.html#3" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-handson">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/ipo.jpeg" class="img-fluid" alt="gdg">
-                <div class="portfolio-info">
-                  <h4>Artificial Intelligence-Based Cloud Security Device – Patent</h4>
-                  <p>Collaborated w/ 5 PhD scholars on a security device. Defined our design. Underwent the patent process. Invention recognized by Indian Patent Office.</p>
-                  <a href="assets/img/portfolio/ipo.jpeg" title="Google Developer Groups Hackathon" data-gallery="portfolio-gallery-experience" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="portfolio-details.html#4" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
