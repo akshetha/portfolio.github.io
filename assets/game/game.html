@@ -6,6 +6,8 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Brick Breaker | Portfolio</title>
 
+  <link href="../img/favicon1.png" rel="icon"> 
+
   <link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="../vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
 
@@ -42,7 +44,7 @@
       background: transparent !important;
     }
 
-    /* Game section container */
+    /* game section container */
     .game-section {
       position: relative;
       z-index: 1;
@@ -377,7 +379,7 @@
 
       function triggerFishRain() {
         const fishEmojis = ['🐟', '🐙', '🐙', '🐟', '🐟'];
-        const totalFish = 70;
+        const totalFish = 67;
 
         for (let i = 0; i < totalFish; i++) {
           const fish = document.createElement('div');
@@ -454,7 +456,7 @@
           ballDX = hitPos * 5;
           ballDY = -Math.abs(ballDY);
 
-          ballDX *= 1.1;
+          ballDX *= 1.1; /* ball speed */
           ballDY *= 1.1;
           updateSpeedDisplay();
         }
@@ -502,7 +504,8 @@
         if (startBtn) startBtn.style.display = 'none';
         autoStartGame();
       }
-
+      
+      //movement
       canvas.addEventListener('mousemove', (e) => {
         const rect = canvas.getBoundingClientRect();
         const scaleX = WIDTH / rect.width;

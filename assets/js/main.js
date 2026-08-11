@@ -296,9 +296,7 @@
   }
 
   /**
-   * Play Game CTA (now lives in the sidebar/header): only visible once
-   * the user has scrolled to the very bottom of the page (past the end
-   * of the Portfolio section), and hides again if they scroll back up.
+   * The Block Breaker
    */
   const gameCta = document.getElementById('game-cta');
   if (gameCta) {

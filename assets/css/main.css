@@ -587,6 +587,11 @@ section,
   margin-bottom: 0;
 }
 
+/* Tighten space below the "Resume" heading specifically */
+.resume .section-title {
+  padding-bottom: 20px;
+}
+
 /*--------------------------------------------------------------
 # Hero Section
 --------------------------------------------------------------*/
@@ -827,6 +832,7 @@ section,
 --------------------------------------------------------------*/
 .resume.section {
   padding-top: 20px;
+  padding-bottom: 20px;
 }
 
 .resume .resume-title {
@@ -992,9 +998,18 @@ section,
 
 .portfolio .portfolio-content img {
   width: 100%;
-  height: 250px; /* Set a fixed height for all images */
+  height: 160px; /* Adjusted for 5-column cards */
   object-fit: cover; /* Ensures the image covers the set height and width */
 }
+
+/* Force 5 columns on desktop for the portfolio grid, overriding Bootstrap's col-lg-4 */
+@media (min-width: 992px) {
+  .portfolio .isotope-container .portfolio-item {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+}
+
 
 .portfolio .portfolio-content .portfolio-info {
   opacity: 0;
@@ -1007,22 +1022,22 @@ section,
 }
 
 .portfolio .portfolio-content .portfolio-info h4 {
-  font-size: 14px;
+  font-size: 12px;
   padding: 5px 10px;
   font-weight: 400;
   color: #ffffff;
   display: inline-block;
-  background-color: var(--accent-color);
+  background-color: var(--accent-color); /* blue */
 }
 
 .portfolio .portfolio-content .portfolio-info p {
   position: absolute;
-  bottom: 10px;
+  bottom: .5px; /* subtitle space lowered for adjusting -> made during 5 collumn change */
   text-align: center;
   display: inline-block;
   left: 0;
   right: 0;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.8);
 }
