@@ -329,4 +329,3 @@ function initParallax() {
     }
   }, { passive: true });
 }
-
