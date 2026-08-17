@@ -32,14 +32,18 @@
 
     /* Swiper fills the content area beside the sidebar */
     .pd-swiper {
-      height: 100vh;
+      height: auto;
       width: 100%;
     }
 
     .pd-swiper .swiper-slide {
-      height: 100vh;
       display: flex;
       align-items: stretch;
+    }
+
+    @media (min-width: 901px) {
+      .pd-swiper { height: 100vh; }
+      .pd-swiper .swiper-slide { height: 100vh; }
     }
 
     /* ── Image panel — left 55% ── */
@@ -297,19 +301,40 @@
     @media (max-width: 900px) {
       body.portfolio-details-page { overflow: auto; }
 
-      .pd-swiper,
-      .pd-swiper .swiper-slide { height: auto; min-height: 100vh; }
+      /* Let swiper grow to fit stacked content */
+      .pd-swiper { height: auto !important; }
 
-      .pd-swiper .swiper-slide { flex-direction: column; }
+      .pd-swiper .swiper-wrapper { align-items: flex-start; }
 
-      .pd-img-panel,
+      .pd-swiper .swiper-slide {
+        height: auto !important;
+        min-height: unset !important;
+        flex-direction: column;
+        display: flex;
+      }
+
+      .pd-img-panel {
+        flex: 0 0 100%;
+        max-width: 100%;
+        height: 260px !important;
+        min-height: unset;
+      }
+
+      .pd-img-panel img {
+        height: 100%;
+        width: 100%;
+        object-fit: contain;
+        padding: 16px;
+      }
+
       .pd-info-panel {
         flex: 0 0 100%;
         max-width: 100%;
+        padding: 28px 20px 80px;
+        justify-content: flex-start;
+        border-left: none;
+        border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
       }
-
-      .pd-img-panel { height: auto; min-height: 280px; }
-      .pd-info-panel { padding: 32px 24px 80px; }
 
       .pd-swiper .swiper-button-prev { right: 64px; bottom: 16px; }
       .pd-swiper .swiper-button-next { right: 16px; bottom: 16px; }
@@ -1021,7 +1046,7 @@
             </div>
             <div class="pd-divider"></div>
             <div class="pd-desc">
-              <p>Supporting UCSD's academic transformation initiatives as a Student Assistant — contributing to program coordination, student engagement, and operational tasks.</p>
+ a              <p>Supporting UCSD's academic transformation initiatives as a Student Assistant — contributing to program coordination, student engagement, and operational tasks.</p>
               <p>Full details coming soon as this role develops further.</p>
             </div>
           </div>
@@ -1127,6 +1152,7 @@
         loop: false,
         speed: 550,
         slidesPerView: 1,
+        autoHeight: true,
         keyboard: { enabled: true },
         navigation: {
           nextEl: '.swiper-button-next',
