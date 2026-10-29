@@ -38,6 +38,16 @@
   });
 
   /**
+   * Preloader
+   */
+  const preloader = document.querySelector('#preloader');
+  if (preloader) {
+    window.addEventListener('load', () => {
+      preloader.remove();
+    });
+  }
+
+  /**
    * Scroll top button
    */
   let scrollTop = document.querySelector('.scroll-top');
@@ -69,7 +79,7 @@
       mirror: false
     });
   }
-  document.addEventListener('DOMContentLoaded', aosInit);
+  window.addEventListener('load', aosInit);
 
   /**
    * Init typed.js
