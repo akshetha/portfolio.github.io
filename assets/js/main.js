@@ -202,17 +202,19 @@
   let navmenulinks = document.querySelectorAll('.navmenu a');
 
   function navmenuScrollspy() {
-    // Short final sections may never reach the normal 200px activation line.
+    // Activate the final section when its heading reaches mid-screen, since
+    // short sections may never reach the normal 200px activation line.
+    const lastSectionLink = Array.from(navmenulinks).reverse().find(link =>
+      link.hash && document.getElementById(link.hash.slice(1))
+    );
+    const lastSection = lastSectionLink && document.getElementById(lastSectionLink.hash.slice(1));
     const atPageBottom = window.scrollY > 0 &&
       Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
-    if (atPageBottom) {
-      const lastSectionLink = Array.from(navmenulinks).reverse().find(link =>
-        link.hash && document.getElementById(link.hash.slice(1))
-      );
-      if (lastSectionLink) {
-        navmenulinks.forEach(link => link.classList.toggle('active', link === lastSectionLink));
-        return;
-      }
+    const finalSectionInView = lastSection && window.scrollY > 0 &&
+      lastSection.getBoundingClientRect().top <= Math.max(200, window.innerHeight * 0.5);
+    if (lastSectionLink && (atPageBottom || finalSectionInView)) {
+      navmenulinks.forEach(link => link.classList.toggle('active', link === lastSectionLink));
+      return;
     }
 
     navmenulinks.forEach(navmenulink => {
