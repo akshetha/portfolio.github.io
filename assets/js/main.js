@@ -202,6 +202,19 @@
   let navmenulinks = document.querySelectorAll('.navmenu a');
 
   function navmenuScrollspy() {
+    // Short final sections may never reach the normal 200px activation line.
+    const atPageBottom = window.scrollY > 0 &&
+      Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
+    if (atPageBottom) {
+      const lastSectionLink = Array.from(navmenulinks).reverse().find(link =>
+        link.hash && document.getElementById(link.hash.slice(1))
+      );
+      if (lastSectionLink) {
+        navmenulinks.forEach(link => link.classList.toggle('active', link === lastSectionLink));
+        return;
+      }
+    }
+
     navmenulinks.forEach(navmenulink => {
       if (!navmenulink.hash) return;
       let section = document.querySelector(navmenulink.hash);
@@ -217,6 +230,7 @@
   }
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
+  window.addEventListener('resize', navmenuScrollspy);
 
   /**
    * Skills marquee: allow manual drag/touch scrolling, then resume
